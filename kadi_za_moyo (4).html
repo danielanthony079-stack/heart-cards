@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chagua Kadi ya Moyo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff0f5,#ffe4ec);display:grid;place-items:center;padding:24px;color:#6b1738}
+main{width:min(560px,100%);text-align:center}h1{font-size:clamp(26px,6vw,38px);margin:0 0 10px}p{line-height:1.5;color:#87415d}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+button.card{border:2px solid #f3a4bf;border-radius:22px;background:linear-gradient(160deg,#fff,#ffe0eb);min-height:190px;padding:20px 10px;color:#c2185b;cursor:pointer;box-shadow:0 8px 22px #a8325c20;transition:.2s}
+button.card:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 12px 28px #a8325c30}
+.heart{font-size:64px;display:block;margin-bottom:12px}button.card span:last-child{font-weight:bold;letter-spacing:1px}
+button.card:disabled{cursor:not-allowed;opacity:.55}
+.result{display:none;background:#fff;border:2px solid #f3a4bf;border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px #a8325c18}
+.result.show{display:block}.result h2{margin:0 0 10px;color:#c2185b;font-size:28px}
+.small{font-size:13px;color:#9a6680}
+</style>
+</head>
+<body>
+<main>
+  <h1>❤️ Chagua Kadi Yako ❤️</h1>
+  <p>Kuna ujumbe wa siri ndani ya kila moyo. Chagua moyo mmoja tu!</p>
+  <div class="cards">
+    <button class="card" type="button" onclick="choose(0)">
+      <span class="heart">💗</span><span>KADI YA 1</span>
+    </button>
+    <button class="card" type="button" onclick="choose(1)">
+      <span class="heart">💗</span><span>KADI YA 2</span>
+    </button>
+  </div>
+  <section class="result" id="result" aria-live="polite">
+    <h2 id="headline">Ujumbe wako</h2>
+    <p id="message"></p>
+    <p class="small">Umechagua kadi moja. Asante kwa kucheza! ❤️</p>
+  </section>
+  <p class="small">Chaguo likishafanyika, kadi nyingine zitafungwa kwenye ukurasa huu.</p>
+</main>
+<script>
+let chosen = false;
+function choose(n){
+  if(chosen) return;
+  chosen = true;
+  document.querySelectorAll('.card').forEach((b,i)=>{b.disabled=true; if(i!==n)b.style.visibility='hidden';});
+  document.getElementById('headline').textContent = n===0 ? '🔥 SEXY 🔥' : '🎂 KEKI 🎂';
+  document.getElementById('message').textContent = n===0
+    ? 'Umefungua ujumbe wa SEXY! ❤️'
+    : 'Umefungua ujumbe wa KEKI! ❤️';
+  document.getElementById('result').classList.add('show');
+}
+</script>
+</body>
+</html>
